@@ -8,7 +8,7 @@ if __name__ == "__main__":
 
 from backtester.data_source import YahooFinanceDataSource, PickleDataSource
 from backtester.order_generator import MeanReversionOrderGenerator
-from backtester.momentum_strategy import MomentumOrderGenerator
+#from backtester.momentum_strategy import MomentumOrderGenerator
 from backtester.backtest_engine import EquityBacktestEngine
 from backtester.metrics import ExtendedMetrics
 
@@ -48,7 +48,7 @@ def main():
         print("Error: No data could be fetched. Exiting.")
         return
 
-    order_generator = MomentumOrderGenerator()
+    order_generator = MeanReversionOrderGenerator()
     backtest_engine = EquityBacktestEngine(initial_cash=100000)
     metrics_calculator = ExtendedMetrics()
 
@@ -78,7 +78,7 @@ def main():
     # Note: all returns are in fractional format. For example, 0.01 is 1% return
     print("Backtest Metrics:", metrics)
     
-    metrics_calculator.plot_returns(returns, benchmark_returns=benchmark_returns, title="Momentum Strategy vs S&P 500", save_path="momentum_vs_spy.png")
+    #metrics_calculator.plot_returns(returns, benchmark_returns=benchmark_returns, title="Momentum Strategy vs S&P 500", save_path="momentum_vs_spy.png")
 
 if __name__ == "__main__":
     main()
